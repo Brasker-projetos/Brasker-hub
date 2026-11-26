@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "brasker": {
+      ".read": "auth != null",
+      "agents": {
+        ".write": "auth != null && auth.token.email.toLowerCase() === 'tecnologia@brasker.com.br'"
+      },
+      "initialized": {
+        ".write": "auth != null && auth.token.email.toLowerCase() === 'tecnologia@brasker.com.br'"
+      },
+      "requests": {
+        ".write": "auth != null && auth.token.email.toLowerCase() === 'tecnologia@brasker.com.br'",
+        "$requestId": {
+          ".write": "auth != null && !data.exists() && newData.exists()"
+        }
+      }
+    }
+  }
+}

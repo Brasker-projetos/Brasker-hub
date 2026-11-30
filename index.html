@@ -174,14 +174,19 @@
   // Tema de Natal: fica ativo até XMAS_UNTIL e some sozinho depois (sem precisar publicar nada em janeiro).
   window.XMAS_UNTIL = new Date('2027-01-01T00:00:00-03:00');
   if (new Date() < window.XMAS_UNTIL) document.documentElement.classList.add('xmas');
-  // Favicons de Natal (mesma data: depois dela voltam os normais sozinhos).
+  // Favicons de Natal — TODOS (aba, .ico, atalho do iPhone e manifesto).
+  // Mesma data do tema: depois dela voltam os normais sozinhos.
   if (new Date() < window.XMAS_UNTIL) {
-    document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(function (l) {
+    document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').forEach(function (l) {
       var sz = l.getAttribute('sizes');
-      if (l.rel === 'apple-touch-icon') l.href = 'apple-touch-icon-natal.png';
-      else if (sz === '16x16' || sz === '32x32' || sz === '96x96') l.href = 'favicon-natal-' + sz + '.png';
-      else l.parentNode.removeChild(l); // o .ico não tem versão de Natal
+      if (l.rel === 'manifest') l.href = 'site-natal.webmanifest';
+      else if (l.rel === 'apple-touch-icon') l.href = 'apple-touch-icon-natal.png';
+      else if (sz) l.href = 'favicon-natal-' + sz + '.png';
+      else l.href = 'favicon-natal.ico';
     });
+    var extra = document.createElement('link');
+    extra.rel = 'icon'; extra.type = 'image/png'; extra.sizes = '48x48'; extra.href = 'favicon-natal-48x48.png';
+    document.head.appendChild(extra);
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!document.documentElement.classList.contains('xmas')) return;

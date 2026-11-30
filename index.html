@@ -143,10 +143,12 @@
      Ativado automaticamente pelo script XMAS_UNTIL no <head>.
      Para remover antes da data: troque XMAS_UNTIL por uma data passada. */
   .logo { position:relative; }
-  .logo-mark { position:relative; display:flex; align-items:center; }
+  .l-gorro { position:relative; display:inline-block; }
+  /* Gorro simétrico sobre o "l" de digital: centrado na haste, cobre só a ponta. */
+  .logo .xmas-gorro { position:absolute; left:50%; bottom:70%; width:1.1em; height:auto; border-radius:0; transform:translateX(-50%) rotate(6deg); transform-origin:50% 100%; pointer-events:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
   .xmas-only { display:none !important; }
   html.xmas .xmas-only { display:block !important; }
-  .xmas-lights { position:absolute; left:52px; top:-10px; width:200px; height:22px; pointer-events:none; overflow:visible; }
+  .xmas-lights { position:absolute; left:-2px; top:-12px; width:126px; height:22px; pointer-events:none; overflow:visible; }
   .xmas-lights .bulb { animation:xmasTwinkle 2.4s ease-in-out infinite; }
   .xmas-lights .bulb:nth-of-type(2n) { animation-delay:.8s; }
   .xmas-lights .bulb:nth-of-type(3n) { animation-delay:1.6s; }
@@ -155,7 +157,7 @@
   .xmas-flake { position:absolute; pointer-events:none; color:#9FB4D6; font-size:13px; line-height:1; opacity:.75; }
   @keyframes xmasTwinkle { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   @media (max-width:600px) {
-    .xmas-lights { left:44px; width:160px; }
+    .xmas-lights { left:-2px; width:110px; }
     .xmas-holly { right:-28px; top:10px; width:24px; height:28px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -244,13 +246,9 @@
 <header>
   <div class="header-inner">
     <div class="logo" onclick="navigate('home')">
-      <div class="logo-mark">
-        <img src="favicon-192x192.png" data-xmas-src="logo-natal.png" alt="Brasker">
-      </div>
       <svg class="xmas-only xmas-lights" viewBox="0 0 200 22" aria-hidden="true"><path d="M2 6 Q 28 20 56 12 T 110 6 T 160 14 T 198 10" fill="none" stroke="#6B5A3A" stroke-width="1"/><circle class="bulb" cx="14" cy="9" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/><circle class="bulb" cx="42" cy="15" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/><circle class="bulb" cx="72" cy="11" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/><circle class="bulb" cx="104" cy="7" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/><circle class="bulb" cx="136" cy="11" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/><circle class="bulb" cx="166" cy="16" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/><circle class="bulb" cx="192" cy="12" r="2.6" fill="#FDE68A" style="filter:drop-shadow(0 0 3px #FDE68A)"/></svg>
       <span class="xmas-only xmas-flake" style="left:-14px;top:-6px" aria-hidden="true">❄</span>
       <span class="xmas-only xmas-spark" style="left:-18px;top:30px" aria-hidden="true">✦</span>
-      <span class="xmas-only xmas-spark" style="left:6px;top:50px;font-size:9px;animation-delay:1s" aria-hidden="true">✦</span>
       <div class="logo-text-group" style="position:relative">
         <svg class="xmas-only xmas-holly" viewBox="0 0 30 34" aria-hidden="true">
           <path d="M14 14 C 8 8, 2 10, 0 4 C 4 6, 6 2, 9 4 C 10 1, 14 2, 14 6 Z" fill="#2F8F4E"/>
@@ -258,12 +256,12 @@
           <path d="M15 17 C 12 24, 16 30, 12 34 C 16 33, 18 30, 20 32 C 21 28, 19 22, 15 17 Z" fill="#2A7D44"/>
           <circle cx="12" cy="16" r="3" fill="#E11D48"/><circle cx="18" cy="17" r="3" fill="#DC2626"/><circle cx="15" cy="21" r="3" fill="#BE123C"/>
         </svg>
-        <span class="xmas-only xmas-flake" style="right:-12px;top:-14px" aria-hidden="true">❄</span>
+        <span class="xmas-only xmas-flake" style="right:-44px;top:-12px" aria-hidden="true">❄</span>
         <span class="xmas-only xmas-spark" style="right:-58px;top:-4px;font-size:15px;animation-delay:.6s" aria-hidden="true">✦</span>
         <span class="xmas-only xmas-spark" style="right:-6px;bottom:-8px;font-size:10px;animation-delay:1.8s" aria-hidden="true">✦</span>
         <div class="logo-brand">
           <span class="logo-brasker">brasker</span>
-          <span class="logo-digital">digital</span>
+          <span class="logo-digital">digita<span class="l-gorro">l<img class="xmas-only xmas-gorro" src="gorro-natal.png" alt="" aria-hidden="true"></span></span>
         </div>
         <div class="logo-sub">Hub de Soluções IA</div>
       </div>

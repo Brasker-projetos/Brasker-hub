@@ -163,6 +163,64 @@
   @media (prefers-reduced-motion: reduce) {
     .xmas-lights .bulb, .xmas-spark { animation:none; }
   }
+
+  /* ---------- Natal 2.0: varal, neve, cartão de Boas Festas (temporário) ---------- */
+  html.xmas .xmas-flex { display:flex !important; }
+  .xmas-garland { position:absolute; left:0; right:0; bottom:-15px; height:26px; pointer-events:none; overflow:hidden; z-index:2; }
+  .xmas-garland svg { display:block; width:100%; height:26px; }
+  .xmas-garland .gb { animation:xmasBulb 3s ease-in-out infinite; }
+  @keyframes xmasBulb { 0%,100% { opacity:1; } 45% { opacity:.25; } 55% { opacity:.25; } }
+  html.xmas #xmasSnow.off { display:none !important; }
+  #xmasSnow { position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:0; }
+  .xmas-card {
+    position:relative; overflow:hidden; margin:36px auto 0; max-width:760px; border-radius:18px;
+    padding:22px 26px; gap:22px; align-items:center; text-align:left;
+    background:
+      radial-gradient(120% 140% at 0% 0%, rgba(220,38,38,.18) 0%, transparent 55%),
+      radial-gradient(120% 140% at 100% 100%, rgba(22,163,74,.16) 0%, transparent 55%),
+      rgba(19,24,37,.85);
+    border:1px solid rgba(250,204,21,.25);
+    box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .xmas-tree { flex:0 0 auto; width:74px; height:92px; }
+  .xmas-tree .orn { animation:xmasBulb 2.6s ease-in-out infinite; }
+  .xmas-tree .orn:nth-of-type(2n) { animation-delay:.9s; }
+  .xmas-tree .orn:nth-of-type(3n) { animation-delay:1.7s; }
+  .xmas-tree .star { transform-origin:37px 10px; animation:xmasStar 4s ease-in-out infinite; }
+  @keyframes xmasStar { 0%,100% { transform:scale(1); filter:drop-shadow(0 0 4px #FDE68A); } 50% { transform:scale(1.15); filter:drop-shadow(0 0 10px #FDE68A); } }
+  .xmas-card-body { flex:1; min-width:0; }
+  .xmas-kicker { font-family:var(--font-mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#FDE68A; margin-bottom:4px; }
+  .xmas-title { font-size:22px; font-weight:800; letter-spacing:-.4px; line-height:1.2; }
+  .xmas-title .r { color:#F87171; } .xmas-title .g { color:#4ADE80; }
+  .xmas-sub { font-size:14px; color:var(--text-muted); margin-top:4px; }
+  .xmas-advent { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px; align-items:center; }
+  .xmas-advent i { width:9px; height:9px; border-radius:50%; background:#26324D; display:block; }
+  .xmas-advent i.on { background:#FDE68A; box-shadow:0 0 6px rgba(253,230,138,.8); }
+  .xmas-advent i.on:nth-child(3n) { background:#F87171; box-shadow:0 0 6px rgba(248,113,113,.8); }
+  .xmas-advent i.on:nth-child(3n+1) { background:#4ADE80; box-shadow:0 0 6px rgba(74,222,128,.7); }
+  .xmas-advent i.today { outline:2px solid #fff; outline-offset:1px; }
+  .xmas-advent b { font-size:14px; line-height:1; color:#26324D; }
+  .xmas-advent b.on { color:#FDE68A; text-shadow:0 0 8px rgba(253,230,138,.9); }
+  .xmas-advent-label { font-size:11px; color:var(--text-dim); margin-left:6px; font-family:var(--font-mono); }
+  html.xmas .sector-card::after { /* neve acumulada no topo do card */
+    content:''; position:absolute; top:3px; left:0; right:0; height:10px; pointer-events:none; opacity:.85;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 0h60v4c-5 0-6 5-11 5s-6-4-10-4-5 3-9 3-6-5-11-5-5 4-10 4S2 4 0 4z' fill='%23E8F0FF'/%3E%3C/svg%3E") repeat-x;
+    background-size:60px 10px;
+  }
+  .xmas-snow-btn {
+    position:fixed; bottom:58px; left:16px; z-index:9990;
+    background:#1f2a3a; color:#cfe0f5; border:1px solid #2d3c52; border-radius:999px;
+    padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:var(--font);
+  }
+  .xmas-snow-btn:hover { border-color:#4DAFFF; }
+  .xmas-footer { color:#FDE68A; font-weight:600; margin-top:6px; }
+  @media (max-width:600px) {
+    .xmas-card { flex-direction:column; text-align:center; padding:20px 18px; }
+    .xmas-advent { justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-garland .gb, .xmas-tree .orn, .xmas-tree .star { animation:none; }
+  }
   @media (max-width:600px) {
     .header-actions { width:100%; justify-content:flex-end; }
     .stats-bar { gap:24px; }
@@ -247,6 +305,7 @@
 </div>
 
 <div class="bg-glow"></div>
+<canvas id="xmasSnow" class="xmas-only" aria-hidden="true"></canvas>
 
 <header>
   <div class="header-inner">
@@ -276,12 +335,35 @@
       <button class="btn-ghost" style="font-size:13px;padding:8px 16px" onclick="navigate('admin')">⚡ Painel</button>
     </div>
   </div>
+  <div class="xmas-only xmas-garland" id="xmasGarland" aria-hidden="true"></div>
 </header>
 
 <main>
   <!-- HOME -->
   <div id="view-home" class="view-container">
     <div style="text-align:center;padding:60px 0 50px">
+      <div class="xmas-only xmas-card xmas-flex" id="xmasCard" style="margin:0 auto 40px">
+        <svg class="xmas-tree" viewBox="0 0 74 92" aria-hidden="true">
+          <rect x="32" y="78" width="10" height="12" rx="2" fill="#7C4A2D"/>
+          <path d="M37 14 L60 46 H48 L66 72 H8 L26 46 H14 Z" fill="#15803D"/>
+          <path d="M37 14 L60 46 H48 L66 72 H37 Z" fill="#166534" opacity=".6"/>
+          <path d="M20 44 Q37 52 54 42" stroke="#FDE68A" stroke-width="1.2" fill="none" opacity=".8"/>
+          <path d="M14 66 Q37 76 60 62" stroke="#FDE68A" stroke-width="1.2" fill="none" opacity=".8"/>
+          <circle class="orn" cx="30" cy="36" r="2.6" fill="#F87171"/>
+          <circle class="orn" cx="45" cy="40" r="2.6" fill="#60A5FA"/>
+          <circle class="orn" cx="24" cy="56" r="2.8" fill="#FDE68A"/>
+          <circle class="orn" cx="40" cy="58" r="2.8" fill="#F472B6"/>
+          <circle class="orn" cx="52" cy="62" r="2.6" fill="#F87171"/>
+          <circle class="orn" cx="33" cy="68" r="2.4" fill="#60A5FA"/>
+          <path class="star" d="M37 2 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z" fill="#FDE68A"/>
+        </svg>
+        <div class="xmas-card-body">
+          <div class="xmas-kicker">✦ Boas Festas · Brasker Digital</div>
+          <div class="xmas-title" id="xmasTitle">Um <span class="r">Natal</span> cheio de <span class="g">conquistas</span></div>
+          <div class="xmas-sub" id="xmasSub">Obrigado por construir 2026 com a gente.</div>
+          <div class="xmas-advent" id="xmasAdvent" aria-label="Calendário do Advento"></div>
+        </div>
+      </div>
       <div style="font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;font-family:var(--font-mono)">✦ Hub de Soluções IA</div>
       <h1 style="font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:16px">
         Encontre a solução<br><span style="color:var(--blue)">ideal para sua tarefa</span>
@@ -425,7 +507,7 @@
   </div>
 </div>
 
-<footer>© 2026 <span class="footer-brand">Brasker</span> <span class="footer-digital">Digital</span> — Todos os direitos reservados</footer>
+<footer>© 2026 <span class="footer-brand">Brasker</span> <span class="footer-digital">Digital</span> — Todos os direitos reservados<div class="xmas-only xmas-footer">🎄 Boas Festas e um 2027 cheio de soluções inteligentes!</div></footer>
 
 <!-- OVERLAY DE CARREGAMENTO -->
 <div id="loading-overlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:#0B0F1A;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
@@ -1234,6 +1316,109 @@ if (isFirebaseConfigured) {
     });
   });
 }
+</script>
+
+<!-- TEMA DE NATAL 2.0 (temporário, até XMAS_UNTIL): varal, neve, cartão de Boas Festas -->
+<button type="button" id="xmasSnowBtn" class="xmas-only xmas-snow-btn" aria-pressed="true">❄ Neve: ligada</button>
+<script>
+(function () {
+  if (!document.documentElement.classList.contains('xmas')) return;
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Data de hoje no horário de Brasília (a equipe toda está no Brasil).
+  var hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()).split('-').map(Number);
+  var ano = hoje[0], mes = hoje[1], dia = hoje[2];
+  function diasAte(a, m, d) {
+    var t = Date.UTC(a, m - 1, d), h = Date.UTC(ano, mes - 1, dia);
+    return Math.round((t - h) / 86400000);
+  }
+  function plural(n, s, p) { return n + ' ' + (n === 1 ? s : p); }
+
+  // ---- Cartão de Boas Festas + calendário do Advento ----
+  var titulo = document.getElementById('xmasTitle'), sub = document.getElementById('xmasSub'), adv = document.getElementById('xmasAdvent');
+  var natal = diasAte(ano, 12, 25), anoNovo = diasAte(ano + 1, 1, 1);
+  if (mes === 12 && dia === 24) {
+    titulo.innerHTML = 'É <span class="r">véspera de Natal</span>! 🎅';
+    sub.textContent = 'Que a noite de hoje seja de paz, alegria e muita gente querida por perto.';
+  } else if (mes === 12 && dia === 25) {
+    titulo.innerHTML = '<span class="r">Feliz</span> <span class="g">Natal</span>! 🎄';
+    sub.textContent = 'A Brasker deseja a você e à sua família um Natal iluminado.';
+  } else if (mes === 12 && dia > 25) {
+    titulo.innerHTML = dia === 31 ? 'Último dia de 2026 — <span class="g">Feliz Ano Novo</span>! 🥂'
+                                  : 'Rumo a <span class="g">2027</span> ✨';
+    sub.textContent = dia === 31 ? 'Obrigado por cada solução criada este ano. Até 2027!'
+                                 : 'Faltam ' + plural(anoNovo, 'dia', 'dias') + ' para 2027. Obrigado por construir 2026 com a gente.';
+  } else {
+    titulo.innerHTML = 'Faltam <span class="r">' + plural(natal, 'dia', 'dias') + '</span> para o <span class="g">Natal</span>';
+    sub.textContent = 'Boas Festas! Obrigado por construir 2026 com a gente.';
+  }
+  var html = '';
+  for (var d = 1; d <= 24; d++) {
+    var on = mes === 12 && dia >= d;
+    html += '<i class="' + (on ? 'on' : '') + (mes === 12 && dia === d ? ' today' : '') + '" title="' + d + '/12"></i>';
+  }
+  html += '<b class="' + (mes === 12 && dia >= 25 ? 'on' : '') + '" title="25/12">★</b>';
+  html += '<span class="xmas-advent-label">Advento · ' + (mes === 12 ? Math.min(dia, 25) : 0) + '/25</span>';
+  adv.innerHTML = html;
+
+  // ---- Varal de luzes na largura do cabeçalho ----
+  var varal = document.getElementById('xmasGarland');
+  var cores = ['#F87171', '#FDE68A', '#4ADE80', '#60A5FA', '#F472B6'];
+  function desenharVaral() {
+    var w = varal.clientWidth || window.innerWidth, passo = 38, n = Math.ceil(w / passo) + 1, fio = '', bulbos = '';
+    for (var i = 0; i < n; i++) {
+      var x = i * passo, xm = x + passo / 2;
+      fio += (i === 0 ? 'M' + x + ' 2' : '') + ' Q' + xm + ' 12 ' + (x + passo) + ' 2';
+      var c = cores[i % cores.length];
+      bulbos += '<g class="gb" style="animation-delay:' + ((i * 0.37) % 3).toFixed(2) + 's">' +
+        '<rect x="' + (xm - 1.6) + '" y="6.5" width="3.2" height="3" rx=".6" fill="#3A4357"/>' +
+        '<ellipse cx="' + xm + '" cy="13.5" rx="3.4" ry="4.6" fill="' + c + '" style="filter:drop-shadow(0 0 4px ' + c + ')"/></g>';
+    }
+    varal.innerHTML = '<svg viewBox="0 0 ' + w + ' 26" preserveAspectRatio="none"><path d="' + fio + '" fill="none" stroke="#3A4357" stroke-width="1.2"/>' + bulbos + '</svg>';
+  }
+  desenharVaral();
+  var tVaral; window.addEventListener('resize', function () { clearTimeout(tVaral); tVaral = setTimeout(desenharVaral, 150); });
+
+  // ---- Neve ----
+  var cv = document.getElementById('xmasSnow'), ctx = cv.getContext('2d'), flocos = [], rodando = false, raf = 0;
+  var btn = document.getElementById('xmasSnowBtn');
+  var ligada = !reduz;
+  try { var pref = localStorage.getItem('hub.neve'); if (pref === 'on') ligada = true; if (pref === 'off') ligada = false; } catch (e) {}
+  function ajustar() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var alvo = Math.round(Math.min(90, innerWidth / 18));
+    while (flocos.length < alvo) flocos.push(novo(true));
+    flocos.length = alvo;
+  }
+  function novo(qualquerAltura) {
+    return { x: Math.random() * innerWidth, y: qualquerAltura ? Math.random() * innerHeight : -6,
+             r: 0.8 + Math.random() * 2.2, v: 0.25 + Math.random() * 0.7, f: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.5 };
+  }
+  function quadro() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (var i = 0; i < flocos.length; i++) {
+      var p = flocos[i];
+      p.y += p.v; p.f += 0.01; p.x += Math.sin(p.f) * 0.35;
+      if (p.y > innerHeight + 6) { flocos[i] = novo(false); continue; }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(226,236,255,' + p.a + ')'; ctx.fill();
+    }
+    raf = requestAnimationFrame(quadro);
+  }
+  function iniciar() { if (rodando || document.hidden) return; rodando = true; raf = requestAnimationFrame(quadro); }
+  function parar() { rodando = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  function aplicar() {
+    btn.textContent = ligada ? '❄ Neve: ligada' : '❄ Neve: desligada';
+    btn.setAttribute('aria-pressed', String(ligada));
+    cv.classList.toggle('off', !ligada);
+    if (ligada) iniciar(); else parar();
+  }
+  ajustar(); window.addEventListener('resize', ajustar);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) parar(); else if (ligada) iniciar(); });
+  btn.addEventListener('click', function () { ligada = !ligada; try { localStorage.setItem('hub.neve', ligada ? 'on' : 'off'); } catch (e) {} aplicar(); });
+  aplicar();
+})();
 </script>
 </body>
 </html>

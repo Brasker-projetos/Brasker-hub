@@ -452,7 +452,7 @@
       </div>
       <div><label style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block">Setor *</label><select class="input-style" id="add-agent-sector" style="cursor:pointer"><option value="">Selecione o setor</option></select></div>
       <div><label style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block">Descrição *</label><textarea class="input-style" id="add-agent-desc" rows="4" placeholder="Descreva o que esta solução faz..." style="resize:vertical;min-height:100px"></textarea></div>
-      <div><label style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block">Link de acesso (URL)</label><input class="input-style" id="add-agent-url" placeholder="https://... (deixe em branco se ainda não tem)"></div>
+      <div><label style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block">Link de acesso (URL)</label><input class="input-style" id="add-agent-url" placeholder="https://... ou finops/ (deixe em branco se ainda não tem)"></div>
       <div><label style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block">Como acionar (opcional)</label><input class="input-style" id="add-agent-acionamento" placeholder="Ex: Roda automático no check-in · Solicite pelo WhatsApp do setor"></div>
       <div><label style="font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:6px;display:block">Tags (separadas por vírgula)</label><input class="input-style" id="add-agent-tags" placeholder="Ex: conciliação, banco, extratos"></div>
       <div id="add-agent-error" class="hidden" style="padding:12px 16px;border-radius:10px;background:rgba(239,68,68,0.1);color:var(--danger);font-size:13px;font-weight:500"></div>
@@ -571,6 +571,7 @@ const SECTORS = [
   { id:"comercial", name:"Comercial", icon:"🎯", color:"#EC4899", desc:"Departamento Comercial", gradient:"linear-gradient(135deg,#EC4899 0%,#DB2777 100%)" },
   { id:"societario", name:"Societário", icon:"🏛️", color:"#8B5CF6", desc:"Departamento Societário", gradient:"linear-gradient(135deg,#8B5CF6 0%,#7C3AED 100%)" },
   { id:"pessoal", name:"Pessoal", icon:"👥", color:"#06B6D4", desc:"Departamento Pessoal", gradient:"linear-gradient(135deg,#06B6D4 0%,#0891B2 100%)" },
+  { id:"tecnologia", name:"Tecnologia", icon:"💻", color:"#F59E0B", desc:"Departamento de Tecnologia", gradient:"linear-gradient(135deg,#FBBF24 0%,#D97706 100%)" },
   { id:"geral", name:"Toda a Empresa", icon:"🏢", color:"#4DAFFF", desc:"Soluções corporativas — disponíveis para todos os setores", gradient:"linear-gradient(135deg,#4DAFFF 0%,#2B8BDF 100%)" },
 ];
 // Setores de departamento (exclui o corporativo "geral", que tem destaque próprio na home)
@@ -768,8 +769,10 @@ function renderAgents() {
 
 // Abre a URL de um agente/plataforma em nova aba (recebe a URL codificada)
 function openAgentUrl(encoded) {
-  const url = decodeURIComponent(encoded);
-  if (url) window.open(url, '_blank', 'noopener');
+  let url = '';
+  try { url = new URL(decodeURIComponent(encoded), location.href).href; } catch (e) { return; }
+  // Caminhos relativos (ex.: finops/) abrem a página publicada junto com o Hub
+  if (/^https?:/i.test(url)) window.open(url, '_blank', 'noopener');
 }
 
 
@@ -1075,7 +1078,8 @@ function saveNewAgent() {
   const tagsRaw = document.getElementById('add-agent-tags').value.trim();
   const errEl = document.getElementById('add-agent-error');
   if (!name || !sector || !desc) { errEl.textContent = 'Preencha nome, setor e descrição.'; errEl.classList.remove('hidden'); return; }
-  if (url && !/^https?:\/\//i.test(url)) { errEl.textContent = 'O link deve começar com http:// ou https://'; errEl.classList.remove('hidden'); return; }
+  // Aceita link completo (https://...) ou uma página publicada junto com o Hub (ex.: finops/)
+  if (url && !/^https?:\/\//i.test(url) && !/^[a-z0-9][\w\-.\/]*$/i.test(url)) { errEl.textContent = 'O link deve começar com https:// ou ser uma página do próprio Hub (ex.: finops/)'; errEl.classList.remove('hidden'); return; }
   const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
   if (editingAgentId) {
     const updated = { id: editingAgentId, sector, name, type: newAgentType, description: desc, url, acionamento, tags };

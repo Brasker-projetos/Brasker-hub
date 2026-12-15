@@ -4,6 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FinOps Brasker</title>
+    <!-- Mesmos ícones do Hub de Soluções (cópias em public/) -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <script>
+      // Ícones de Natal até a mesma data do Hub; depois voltam os normais sozinhos.
+      if (new Date() < new Date("2027-01-01T00:00:00-03:00")) {
+        document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').forEach(function (l) {
+          var sz = l.getAttribute("sizes");
+          if (l.rel === "manifest") l.href = "site-natal.webmanifest";
+          else if (l.rel === "apple-touch-icon") l.href = "apple-touch-icon-natal.png";
+          else if (sz) l.href = "favicon-natal-" + sz + ".png";
+          else l.href = "favicon-natal.ico";
+        });
+        var extra = document.createElement("link");
+        extra.rel = "icon"; extra.type = "image/png"; extra.sizes = "48x48"; extra.href = "favicon-natal-48x48.png";
+        document.head.appendChild(extra);
+      }
+    </script>
     <script type="module" crossorigin src="./assets/index-CfEt2j06.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-vhhi5zpW.css">
   </head>

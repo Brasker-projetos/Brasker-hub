@@ -115,8 +115,8 @@ ${JSON.stringify(e[i],null,2)}`);eu(e[i].schema,e[i].required)}}}var tu={propert
       <div class="linha remetentes">
         <span class="mudo">${i.length?`Aceitando relatórios só de: ${i.map(t=>`<span class="chip">${Z(t)}${a?` <button class="link" data-tirar="${Z(t)}" type="button" title="Remover" ${e}>✕</button>`:``}</span>`).join(` `)}`:`<span class="aviso-txt">Aceitando relatórios de qualquer remetente.</span>${a?` Cadastre o e-mail de quem envia pela Velo Vix para aceitar só dele.`:``}`}
           ${Q.ocultos?` · ${Q.ocultos} de outros remetentes ocultado(s)`:``}</span>
-        ${a&&!Q.addRemetente?`<button class="link" id="add-remetente" type="button" ${e}>+ cadastrar remetente</button>`:``}
-        <button class="link" id="buscar-email" type="button" ${e}>🔄 procurar de novo</button>
+        ${a&&!Q.addRemetente?`<button class="acao" id="add-remetente" type="button" ${e}>＋ Cadastrar remetente</button>`:``}
+        <button class="acao" id="buscar-email" type="button" ${e}>↻ Procurar de novo</button>
       </div>
       ${Q.addRemetente?`<form id="form-remetente" class="linha" autocomplete="off">
         <label class="cresce">E-mail de quem envia o relatório (Velo Vix)
